@@ -1395,7 +1395,8 @@ a.result-set:hover { color: var(--text); }
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
     gap: 0;
-    padding: 6px max(4px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-right));
+    /* Top, right, bottom, left: each side clears its own inset. */
+    padding: 6px max(4px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
     background: rgba(14, 16, 22, 0.92);
     backdrop-filter: blur(12px);
     border-top: 1px solid var(--line-soft);
