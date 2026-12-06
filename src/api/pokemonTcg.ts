@@ -198,20 +198,25 @@ export async function findCardArt(
   where: string,
   number: string,
 ): Promise<{ small: string; large: string } | null> {
-  const plain = (n: string) => n.split('/')[0].trim().replace(/^0+(?=\w)/, '').toLowerCase()
-  const want = plain(number)
+  /*
+   * Compared on digits alone: promo numbers are written "094", "94" or
+   * "MEP094" depending on who wrote them, and a set number as "063/128".
+   */
+  const digits = (n: string) => (n.split('/')[0].match(/\d+/)?.[0] ?? '').replace(/^0+(?=\d)/, '')
+  const want = digits(number)
   const quoted = name.replace(/["\\]/g, '')
   const promo = where === 'promo'
+  const isPromoSet = (c: ApiCard) => /promo/i.test(c.set.name) || /^mep/i.test(c.set.id)
+  const inSet = (c: ApiCard) => c.set.name.toLowerCase() === where.toLowerCase()
+  // Narrowest first; the last asks by name alone and sifts the answer here,
+  // in case the database names the set differently than expected.
   const queries = promo
-    ? [`name:"${quoted}" set.name:*Promo* set.series:"Mega Evolution"`, `name:"${quoted}" set.name:*Promo*`]
+    ? [`name:"${quoted}" set.name:*Promo*`, `name:"${quoted}" set.id:mep*`, `name:"${quoted}"`]
     : [`name:"${quoted}" set.name:"${where.replace(/["\\]/g, '')}"`, `name:"${quoted}"`]
   for (const q of queries) {
     const found = await search(q)
     const match = found.find(
-      (c) =>
-        plain(c.number) === want &&
-        (promo ? /promo/i.test(c.set.name) : c.set.name.toLowerCase() === where.toLowerCase()) &&
-        c.images?.small,
+      (c) => digits(c.number) === want && (promo ? isPromoSet(c) : inSet(c)) && c.images?.small,
     )
     if (match) return { small: match.images.small, large: match.images.large || match.images.small }
   }

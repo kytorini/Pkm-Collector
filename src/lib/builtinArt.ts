@@ -19,7 +19,8 @@ import { setManualArt, thirtiethPromosId, type TrackedSet } from './trackedSets'
 const BUILT_IN: Array<{ id: () => string; cards: ManualCard[] }> = [{ id: thirtiethPromosId, cards: THIRTIETH_CARDS }]
 
 const RETRY_AFTER_MS = 3 * 24 * 60 * 60 * 1000
-const missKey = (setId: string, number: string) => `pkm-collector:artMiss:${setId}:${number}`
+// v2: misses under the stricter first matching are retried rather than waited out.
+const missKey = (setId: string, number: string) => `pkm-collector:artMiss2:${setId}:${number}`
 
 function recentlyMissed(setId: string, number: string): boolean {
   try {
