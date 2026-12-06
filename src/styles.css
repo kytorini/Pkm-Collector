@@ -2006,5 +2006,7 @@ a.result-set:hover { color: var(--text); }
   line-height: 1.2;
   box-sizing: border-box;
 }
-.card-art-blank-name { font-size: 0.8rem; font-weight: 650; color: var(--text); overflow-wrap: anywhere; }
-.card-art-blank-num { font-size: 0.72rem; }
+.card-art-blank { container-type: inline-size; justify-content: flex-end; padding-bottom: 14%; }
+/* Whole words, sized to the tile, in its lower half: the + button sits at the top. */
+.card-art-blank-name { font-size: min(0.8rem, 11cqi); font-weight: 650; color: var(--text); overflow-wrap: break-word; hyphens: auto; }
+.card-art-blank-num { font-size: min(0.72rem, 9.5cqi); }

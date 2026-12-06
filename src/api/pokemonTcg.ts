@@ -188,6 +188,36 @@ export async function findCardsByName(query: string): Promise<ApiCard[]> {
   return search(`set.name:*${longest}*`)
 }
 
+/**
+ * The database's own picture of one card, for a hand-built checklist that has
+ * none: found by name in the set it's filed under, then pinned down by number.
+ * `where` is that set's name, or "promo" for a Mega Evolution Black Star promo.
+ */
+export async function findCardArt(
+  name: string,
+  where: string,
+  number: string,
+): Promise<{ small: string; large: string } | null> {
+  const plain = (n: string) => n.split('/')[0].trim().replace(/^0+(?=\w)/, '').toLowerCase()
+  const want = plain(number)
+  const quoted = name.replace(/["\\]/g, '')
+  const promo = where === 'promo'
+  const queries = promo
+    ? [`name:"${quoted}" set.name:*Promo* set.series:"Mega Evolution"`, `name:"${quoted}" set.name:*Promo*`]
+    : [`name:"${quoted}" set.name:"${where.replace(/["\\]/g, '')}"`, `name:"${quoted}"`]
+  for (const q of queries) {
+    const found = await search(q)
+    const match = found.find(
+      (c) =>
+        plain(c.number) === want &&
+        (promo ? /promo/i.test(c.set.name) : c.set.name.toLowerCase() === where.toLowerCase()) &&
+        c.images?.small,
+    )
+    if (match) return { small: match.images.small, large: match.images.large || match.images.small }
+  }
+  return null
+}
+
 async function search(q: string): Promise<ApiCard[]> {
   try {
     const body = await getJson<{ data: ApiCard[] }>(

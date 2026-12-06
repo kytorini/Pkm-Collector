@@ -629,3 +629,11 @@ export const thirtiethPromosId = (): string => scopedId('en', THIRTIETH_SOURCE_I
     ),
   )
 })()
+
+/** Gives a hand-built set's cards the pictures found for them, by number. */
+export function setManualArt(id: string, art: Record<string, { image: string; imageLarge: string }>): void {
+  const set = tracked.find((s) => s.id === id)
+  if (!set?.manualCards || Object.keys(art).length === 0) return
+  const manualCards = set.manualCards.map((c) => (art[c.number] && !c.image ? { ...c, ...art[c.number] } : c))
+  write(tracked.map((s) => (s.id === id ? { ...s, manualCards, updatedAt: new Date().toISOString() } : s)))
+}

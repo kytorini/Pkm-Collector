@@ -22,6 +22,12 @@ export interface ManualCard {
   rarity?: string
   image?: string
   imageLarge?: string
+  /**
+   * Where the card database files this card, for finding its picture: the
+   * parent set's name for a stamped reprint, or "promo" for a Black Star
+   * promo. Built-in checklists only.
+   */
+  find?: string
 }
 
 /**

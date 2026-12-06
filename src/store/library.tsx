@@ -6,6 +6,7 @@ import { getRegion } from '../lib/regions'
 import { detectVariants } from '../lib/detectVariants'
 import { buildManualCards } from '../lib/manualSet'
 import { hydrateJustTcg, refreshStale } from '../lib/justTcgPrices'
+import { fillBuiltinArt } from '../lib/builtinArt'
 import { loadTrackedSets, needsDetection, setDetectedVariants, useTrackedSets, type TrackedSet } from '../lib/trackedSets'
 import type { ApiCard } from '../types'
 
@@ -131,6 +132,8 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       // Anything a week old, within the free allowance. Quiet: Settings
       // reports on it when asked, and stale prices beat none meanwhile.
       void refreshStale(trackedSets).catch(() => undefined)
+      // Pictures for built-in checklists that came without them.
+      void fillBuiltinArt(trackedSets).catch(() => undefined)
     })()
     return () => {
       dead = true
