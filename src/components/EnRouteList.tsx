@@ -1,3 +1,4 @@
+import { CardArt } from './CardArt'
 import { useMemo } from 'react'
 import { BackToTop } from './BackToTop'
 import { adjustedValue, UNASSESSED } from '../lib/condition'
@@ -83,7 +84,7 @@ export function EnRouteList({ onOpen }: { onOpen: (cardId: string, walk: string[
                 onClick={() => onOpen(card.id, walk)}
                 aria-label={`Open ${card.name}`}
               >
-                <img src={card.images.small} alt="" loading="lazy" width={38} height={53} />
+                <CardArt card={card} width={38} height={53} />
               </button>
               <button type="button" className="result-open single-main" onClick={() => onOpen(card.id, walk)}>
                 <span className="result-title">

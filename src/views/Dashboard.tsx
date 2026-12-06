@@ -1,3 +1,4 @@
+import { CardArt } from '../components/CardArt'
 import { useMemo, useState } from 'react'
 import { BackToTop } from '../components/BackToTop'
 import { CardDetail } from '../components/CardDetail'
@@ -909,7 +910,7 @@ function SinglesList({
                     onClick={() => onOpen(single.card.id)}
                     aria-label={`Open ${single.card.name}`}
                   >
-                    <img src={single.card.images.small} alt="" loading="lazy" width={38} height={53} />
+                    <CardArt card={single.card} width={38} height={53} />
                   </button>
                   <button type="button" className="result-open single-main" onClick={() => onOpen(single.card.id)}>
                     <span className="result-title">

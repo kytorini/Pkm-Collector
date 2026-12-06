@@ -1,3 +1,4 @@
+import { CardArt } from './CardArt'
 import { memo } from 'react'
 import { adjustedValue, conditionBadge } from '../lib/condition'
 import { formatMoney } from '../lib/pricing'
@@ -36,7 +37,7 @@ export const CardTile = memo(function CardTile({ card, variant, onOpen }: Props)
         onClick={() => onOpen(card)}
         aria-label={`Open ${card.name}${reverse ? ', reverse holo' : ''}`}
       >
-        <img src={card.images.small} alt={card.name} loading="lazy" decoding="async" width={245} height={342} />
+        <CardArt card={card} alt={card.name} width={245} height={342} />
         <span className={`tile-veil ${owned ? 'is-clear' : ''}`} aria-hidden />
         {reverse && (
           <span className="tile-reverse" aria-hidden>

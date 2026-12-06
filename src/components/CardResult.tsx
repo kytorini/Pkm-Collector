@@ -1,3 +1,4 @@
+import { CardArt } from './CardArt'
 import type { MouseEvent, ReactNode } from 'react'
 import { routeHref } from '../lib/router'
 import { shortSetName } from '../lib/shortName'
@@ -46,10 +47,10 @@ export function CardResult({ card, set, onOpen, children }: Props) {
     <li className={`result ${onOpen ? 'is-openable' : ''}`} onClick={openFromRow}>
       {onOpen ? (
         <button type="button" className="result-art" onClick={onOpen} aria-label={`Open ${card.name}`}>
-          <img src={card.images.small} alt="" loading="lazy" width={60} height={84} />
+          <CardArt card={card} width={60} height={84} />
         </button>
       ) : (
-        <img src={card.images.small} alt="" loading="lazy" width={60} height={84} />
+        <CardArt card={card} width={60} height={84} />
       )}
       <div className="result-main">
         {onOpen ? (

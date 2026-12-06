@@ -1,3 +1,4 @@
+import { CardArt } from './CardArt'
 import { useEffect } from 'react'
 import { CONDITION_NOTE, adjustedValue, valueMultiplier } from '../lib/condition'
 import { externalLinks } from '../lib/externalLinks'
@@ -62,7 +63,7 @@ export function CardDetail({ card, set, activeVariantId, onClose, onStep }: Prop
         <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
 
         <div className="modal-art">
-          <img src={card.images.large} alt={card.name} />
+          <CardArt card={card} large alt={card.name} width={360} height={502} />
           <div className="modal-nav">
             <button onClick={() => onStep(-1)} aria-label="Previous card">‹</button>
             <button onClick={() => onStep(1)} aria-label="Next card">›</button>

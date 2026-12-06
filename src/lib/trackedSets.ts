@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { VINTAGE_SETS } from '../data/vintageSets'
 import { getPreset } from '../data/variantPresets'
+import { THIRTIETH_CARDS, THIRTIETH_NAME, THIRTIETH_RUN, THIRTIETH_SOURCE_ID } from '../data/thirtiethPromos'
 import { PRERELEASE_RUN, WOTC_PRERELEASE_CARDS, WOTC_PRERELEASE_NAME, WOTC_PRERELEASE_OLD_NAME, WOTC_PRERELEASE_SOURCE_ID } from '../data/wotcPrerelease'
 import type { ManualCard } from './manualSet'
 import { isRegion, scopedId, type RegionId, type SourceId } from './regions'
@@ -567,6 +568,64 @@ export const wotcPrereleaseId = (): string => scopedId('en', WOTC_PRERELEASE_SOU
             updatedAt: new Date().toISOString(),
           }
         : s,
+    ),
+  )
+})()
+
+/** Whether the 30th anniversary promo set has been offered on this device already. */
+const THIRTIETH_SEEDED_KEY = 'pkm-collector:thirtiethPromosAdded'
+
+/** Adds the 30th anniversary promos and stamped cards as a set of their own. */
+export function addThirtiethPromos(): TrackedSet {
+  const set = addSet(
+    {
+      sourceId: THIRTIETH_SOURCE_ID,
+      region: 'en',
+      name: THIRTIETH_NAME,
+      series: '30th Celebration',
+      year: 2026,
+      total: THIRTIETH_CARDS.length,
+      preset: 'promo',
+      manualCards: THIRTIETH_CARDS,
+    },
+    [THIRTIETH_RUN],
+  )
+  write(tracked.map((s) => (s.id === set.id ? { ...s, pinned: true } : s)))
+  return set
+}
+
+export const thirtiethPromosId = (): string => scopedId('en', THIRTIETH_SOURCE_ID)
+
+/*
+ * Into an existing collection once, as with the WOTC set — but only one that
+ * already tracks something from the 30th anniversary, since this belongs
+ * beside it and nowhere else.
+ */
+;(() => {
+  try {
+    if (localStorage.getItem(THIRTIETH_SEEDED_KEY)) return
+    localStorage.setItem(THIRTIETH_SEEDED_KEY, '1')
+  } catch {
+    return
+  }
+  const id = thirtiethPromosId()
+  if (removed[id] || tracked.some((s) => s.id === id)) return
+  if (!tracked.some((s) => /30th/i.test(s.name))) return
+  addThirtiethPromos()
+})()
+
+/* Cards added to the checklist since this set was added join it, once. */
+;(() => {
+  const id = thirtiethPromosId()
+  const set = tracked.find((s) => s.id === id)
+  if (!set) return
+  const have = new Set((set.manualCards ?? []).map((c) => c.number))
+  const missing = THIRTIETH_CARDS.filter((c) => !have.has(c.number))
+  if (missing.length === 0) return
+  const manualCards = [...(set.manualCards ?? []), ...missing]
+  write(
+    tracked.map((s) =>
+      s.id === id ? { ...s, manualCards, total: manualCards.length, updatedAt: new Date().toISOString() } : s,
     ),
   )
 })()

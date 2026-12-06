@@ -1988,3 +1988,23 @@ a.result-set:hover { color: var(--text); }
 .lot-tile-foot > span { white-space: nowrap; }
 .lot-tile-foot .select { min-width: 0; flex: 1 1 auto; max-width: none; padding-top: 4px; padding-bottom: 4px; font-size: 0.78rem; }
 .lot-tile.is-missing { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px dashed var(--line); border-radius: var(--radius-sm); }
+
+/* A card with no scan: its shape and name, so a grid of them still reads. */
+.card-art-blank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  aspect-ratio: 245 / 342;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--line);
+  background: linear-gradient(160deg, #1b202a, #12151c);
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+.card-art-blank-name { font-size: 0.8rem; font-weight: 650; color: var(--text); overflow-wrap: anywhere; }
+.card-art-blank-num { font-size: 0.72rem; }

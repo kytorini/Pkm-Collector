@@ -1,3 +1,4 @@
+import { CardArt } from './CardArt'
 import { useMemo, useState } from 'react'
 import { BackToTop } from './BackToTop'
 import { formatMoney } from '../lib/pricing'
@@ -148,7 +149,7 @@ export function MissingList({
               onClick={() => onOpen(slot.card.id, walk)}
               aria-label={`Open ${slot.card.name}`}
             >
-              <img src={slot.card.images.small} alt="" loading="lazy" width={38} height={53} />
+              <CardArt card={slot.card} width={38} height={53} />
             </button>
             <button type="button" className="result-open single-main" onClick={() => onOpen(slot.card.id, walk)}>
               <span className="result-title">
