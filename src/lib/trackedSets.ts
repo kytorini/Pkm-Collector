@@ -614,15 +614,26 @@ export const thirtiethPromosId = (): string => scopedId('en', THIRTIETH_SOURCE_I
   addThirtiethPromos()
 })()
 
-/* Cards added to the checklist since this set was added join it, once. */
+/*
+ * Cards added to the checklist since this set was added join it, once, and
+ * pictures the list has gained since are given to cards that still have none.
+ */
 ;(() => {
   const id = thirtiethPromosId()
   const set = tracked.find((s) => s.id === id)
   if (!set) return
-  const have = new Set((set.manualCards ?? []).map((c) => c.number))
+  const builtIn = new Map(THIRTIETH_CARDS.map((c) => [c.number, c]))
+  let pictured = 0
+  const kept = (set.manualCards ?? []).map((c) => {
+    const known = builtIn.get(c.number)
+    if (c.image || !known?.image) return c
+    pictured++
+    return { ...c, image: known.image, imageLarge: known.imageLarge ?? known.image }
+  })
+  const have = new Set(kept.map((c) => c.number))
   const missing = THIRTIETH_CARDS.filter((c) => !have.has(c.number))
-  if (missing.length === 0) return
-  const manualCards = [...(set.manualCards ?? []), ...missing]
+  if (missing.length === 0 && pictured === 0) return
+  const manualCards = [...kept, ...missing]
   write(
     tracked.map((s) =>
       s.id === id ? { ...s, manualCards, total: manualCards.length, updatedAt: new Date().toISOString() } : s,

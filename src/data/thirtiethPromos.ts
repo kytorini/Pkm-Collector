@@ -13,31 +13,34 @@ import type { SetVariant } from '../types'
  * ordinary prints. Promo numbers are kept as printed ("094"); stamped cards
  * keep their set number ("063/128"), with the set named beside it.
  *
- * Gathered from collector checklists in December 2026. Victini and Zeraora
- * (102, 103) rest on a single source. More promos and stamps are still being
- * released; adding them here adds them to every copy of the set.
+ * Gathered from collector checklists in December 2026; promo pictures from
+ * PokéCottage's 30th anniversary card list, which also confirms Victini and
+ * Zeraora (the Espeon ex and Umbreon ex decks) and lists the Pokémon Center
+ * stamped Nidorina. More promos and stamps are still being released; adding
+ * them here adds them to every copy of the set.
  */
 export const THIRTIETH_SOURCE_ID = 'thirtieth-promos'
 export const THIRTIETH_NAME = '30th Promos & Stamps'
 
 export const THIRTIETH_CARDS: ManualCard[] = [
-  { number: '094', name: 'Alolan Exeggutor', rarity: 'Promo · Tech Sticker Collection', find: 'promo' },
-  { number: '095', name: 'Lucario', rarity: 'Promo · Tech Sticker Collection', find: 'promo' },
-  { number: '096', name: 'Moltres', rarity: 'Promo · Poster Collection', find: 'promo' },
-  { number: '097', name: 'Articuno', rarity: 'Promo · Poster Collection', find: 'promo' },
-  { number: '098', name: 'Zapdos', rarity: 'Promo · Poster Collection', find: 'promo' },
-  { number: '099', name: 'Greninja ex', rarity: 'Promo · Greninja ex Tin', find: 'promo' },
-  { number: '100', name: 'Sylveon ex', rarity: 'Promo · Sylveon ex Tin', find: 'promo' },
-  { number: '101', name: 'Nidorina', rarity: 'Promo · Elite Trainer Box', find: 'promo' },
-  { number: '102', name: 'Victini', rarity: 'Promo', find: 'promo' },
-  { number: '103', name: 'Zeraora', rarity: 'Promo', find: 'promo' },
-  { number: '104', name: 'Mewtwo', rarity: 'Promo · Figure Collection', find: 'promo' },
-  { number: '105', name: 'Mew', rarity: 'Promo · Figure Collection', find: 'promo' },
-  { number: '106', name: 'Ditto', rarity: 'Promo · Ditto Premium Collection', find: 'promo' },
-  { number: '107', name: 'Pikachu ex', rarity: 'Promo · Ultra-Premium Collection (Day)', find: 'promo' },
-  { number: '108', name: 'Espeon ex', rarity: 'Promo · Ultra-Premium Collection (Day)', find: 'promo' },
-  { number: '109', name: 'Pikachu ex', rarity: 'Promo · Ultra-Premium Collection (Night)', find: 'promo' },
-  { number: '110', name: 'Umbreon ex', rarity: 'Promo · Ultra-Premium Collection (Night)', find: 'promo' },
+  { number: '094', name: 'Alolan Exeggutor', rarity: 'Promo · Tech Sticker Collection', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/eb96106a-a939-464d-b283-36bf2f16a2b0/Pokemon+30th+Anniversary+Promos+Card+List1.webp?content-type=image%2Fwebp' },
+  { number: '095', name: 'Lucario', rarity: 'Promo · Tech Sticker Collection', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/42f216ca-0d19-44ed-929c-6c7b7e8065a6/Pokemon+30th+Anniversary+Promos+Card+List2.webp?content-type=image%2Fwebp' },
+  { number: '096', name: 'Moltres', rarity: 'Promo · Poster Collection', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/b29785cf-4c56-41cd-b754-c6630f0119ee/Pokemon+30th+Anniversary+Promos+Card+List3.webp?content-type=image%2Fwebp' },
+  { number: '097', name: 'Articuno', rarity: 'Promo · Poster Collection', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/f20b92fd-ed5b-4261-b30a-18de8b156f82/Pokemon+30th+Anniversary+Promos+Card+List4.webp?content-type=image%2Fwebp' },
+  { number: '098', name: 'Zapdos', rarity: 'Promo · Poster Collection', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/5c2b7924-616c-45d8-8b01-e624a2c68a9c/Pokemon+30th+Anniversary+Promos+Card+List5.webp?content-type=image%2Fwebp' },
+  { number: '099', name: 'Greninja ex', rarity: 'Promo · Greninja ex Tin', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/3b958689-0670-4451-8631-68e4ce5bc4ce/Pokemon+30th+Anniversary+Promos+Card+List6.webp?content-type=image%2Fwebp' },
+  { number: '100', name: 'Sylveon ex', rarity: 'Promo · Sylveon ex Tin', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/3690d23c-9c8d-4658-9dff-5b75e316cfb9/Pokemon+30th+Anniversary+Promos+Card+List7.webp?content-type=image%2Fwebp' },
+  { number: '101', name: 'Nidorina', rarity: 'Promo · Elite Trainer Box', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/968c0749-2172-410f-881f-52684f2e38b6/Pokemon+30th+Anniversary+Promos+Card+List8.webp?content-type=image%2Fwebp' },
+  { number: '101 PC', name: 'Nidorina', rarity: 'Promo · Pokémon Center Elite Trainer Box · Pokémon Center stamp', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/604365fa-add5-47e6-b241-22fb0f1388ad/Pokemon+30th+Anniversary+Promos+Card+List9.webp?content-type=image%2Fwebp' },
+  { number: '102', name: 'Victini', rarity: 'Promo', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/0a95584c-2812-4166-bbb2-402eef876d32/Pokemon+30th+Anniversary+Promos+Card+List10.webp?content-type=image%2Fwebp' },
+  { number: '103', name: 'Zeraora', rarity: 'Promo', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/ee0bdd81-dd73-4eb4-8237-f8a03fc015c0/Pokemon+30th+Anniversary+Promos+Card+List11.webp?content-type=image%2Fwebp' },
+  { number: '104', name: 'Mewtwo', rarity: 'Promo · Figure Collection', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/12d8da7f-4491-471c-84e6-e6dd2a06010e/Pokemon+30th+Anniversary+Promos+Card+List12.webp?content-type=image%2Fwebp' },
+  { number: '105', name: 'Mew', rarity: 'Promo · Figure Collection', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/5ea40cd5-b1d2-4765-aada-05d938d75149/Pokemon+30th+Anniversary+Promos+Card+List13.webp?content-type=image%2Fwebp' },
+  { number: '106', name: 'Ditto', rarity: 'Promo · Ditto Premium Collection', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/6f78282c-bed1-4508-9a32-9bdebd66ad2f/Pokemon+30th+Anniversary+Promos+Card+List14.webp?content-type=image%2Fwebp' },
+  { number: '107', name: 'Pikachu ex', rarity: 'Promo · Ultra-Premium Collection (Day)', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/3ccd47eb-7e4f-48c4-abc1-57177268079c/Pokemon+30th+Anniversary+Card+List1.webp?content-type=image%2Fwebp' },
+  { number: '108', name: 'Espeon ex', rarity: 'Promo · Ultra-Premium Collection (Day)', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/a22919b2-dfb4-4dad-a675-44e534960c30/Pokemon+30th+Anniversary+Card+List2.webp?content-type=image%2Fwebp' },
+  { number: '109', name: 'Pikachu ex', rarity: 'Promo · Ultra-Premium Collection (Night)', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/82d82b71-fb94-49ff-90cf-9bf4539fc2c7/Pokemon+30th+Anniversary+Card+List3.webp?content-type=image%2Fwebp' },
+  { number: '110', name: 'Umbreon ex', rarity: 'Promo · Ultra-Premium Collection (Night)', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/7e2063b1-4f04-4b74-8781-96e6035ea96c/Pokemon+30th+Anniversary+Card+List4.webp?content-type=image%2Fwebp' },
   { number: '063/128', name: 'Mewtwo', rarity: '30th Celebration · What’s Your Favorite? stamp', find: '30th Celebration' },
   { number: '012/084', name: 'Armarouge', rarity: 'Pitch Black · What’s Your Favorite? stamp', find: 'Pitch Black' },
   { number: '020/084', name: 'Primarina', rarity: 'Pitch Black · What’s Your Favorite? stamp', find: 'Pitch Black' },
