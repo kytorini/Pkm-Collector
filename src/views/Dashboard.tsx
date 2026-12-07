@@ -5,6 +5,7 @@ import { CardDetail } from '../components/CardDetail'
 import { CardResult } from '../components/CardResult'
 import { ChevronDownIcon, InfoIcon } from '../components/icons'
 import { EnRouteList, useEnRoute } from '../components/EnRouteList'
+import { ReorderSets } from '../components/ReorderSets'
 import { MissingList } from '../components/MissingList'
 import { OverflowMenu } from '../components/OverflowMenu'
 import { ProgressBar } from '../components/ProgressBar'
@@ -23,7 +24,7 @@ import { routeHref } from '../lib/router'
 import { countMatches, searchCards } from '../lib/searchCards'
 import { shortSetName } from '../lib/shortName'
 import { collectSingles, groupSingles, UNGROUPED } from '../lib/singles'
-import { clearOrder, eraOf, hasCustomOrder, isChasing, moveSet, type Era } from '../lib/trackedSets'
+import { eraOf, isChasing, type Era } from '../lib/trackedSets'
 import { loadEraView, saveEraView } from '../lib/eraView'
 import { unpricedCards, unpricedSlots } from '../lib/unpriced'
 import { remainingCostNote, statsForCollection, statsForSet, statsForVariant, type VariantStats } from '../lib/stats'
@@ -541,14 +542,7 @@ export function Dashboard() {
         <div className="section-head">
           <h2 className="series-title">{reordering ? 'Reorder sets' : 'Progress by set'}</h2>
           <div className="btn-row">
-            {reordering ? (
-              <>
-                {hasCustomOrder() && (
-                  <button className="btn ghost small" onClick={clearOrder}>By release date</button>
-                )}
-                <button className="btn small" onClick={() => setReordering(false)}>Done</button>
-              </>
-            ) : (
+            {reordering ? null : (
               <>
                 <button className="btn ghost small" onClick={() => setManaging(true)}>Manage sets</button>
                 <button className="btn ghost small" onClick={() => void syncAll(true)} disabled={progress.running}>
@@ -596,42 +590,13 @@ export function Dashboard() {
           * because a progress bar is not a handle.
           */}
         {reordering ? (
-          <ul className="reorder-list">
-            {chasing.map((set, i) => {
-              const cards = cardsBySet[set.id] ?? []
-              const st = statsForSet(cards, set, collection, price)
-              const denom = st.total || set.total * set.variants.length
-              const ids = chasing.map((c) => c.id)
-              return (
-                <li key={set.id} className="reorder-row">
-                  <span className="reorder-name" title={set.name}>
-                    <strong>{shortSetName(set.name)}</strong>
-                    <span className="muted small">{st.owned}/{denom} · {set.year}</span>
-                  </span>
-                  <span className="reorder-moves">
-                    <button
-                      type="button"
-                      className="reorder-btn"
-                      onClick={() => moveSet(set.id, -1, ids)}
-                      disabled={i === 0}
-                      aria-label={`Move ${set.name} up`}
-                    >
-                      <span aria-hidden>↑</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="reorder-btn"
-                      onClick={() => moveSet(set.id, 1, ids)}
-                      disabled={i === chasing.length - 1}
-                      aria-label={`Move ${set.name} down`}
-                    >
-                      <span aria-hidden>↓</span>
-                    </button>
-                  </span>
-                </li>
-              )
+          <ReorderSets
+            rows={chasing.map((set) => {
+              const st = statsForSet(cardsBySet[set.id] ?? [], set, collection, price)
+              return { set, detail: `${st.owned}/${st.total || set.total * set.variants.length} · ${set.year}` }
             })}
-          </ul>
+            onDone={() => setReordering(false)}
+          />
         ) : (
         <div className="progress-table">
           {chasing.map((set, _, list) => {

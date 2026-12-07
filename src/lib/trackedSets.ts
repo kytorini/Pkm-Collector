@@ -399,6 +399,32 @@ export function moveSet(id: string, delta: -1 | 1, among?: string[]): void {
   )
 }
 
+/**
+ * Puts the sets on screen in a given order in one go — a drag, or a sort
+ * chosen from the menu. Like moveSet, sets not on screen (hidden, kept for
+ * singles, the other era) keep their places; the visible ones are dealt back
+ * into the positions they held, in the new order.
+ */
+export function placeSets(ids: string[]): void {
+  const order = inOrder(tracked).map((s) => s.id)
+  const wanted = new Set(ids)
+  const slots = order.map((id, i) => (wanted.has(id) ? i : -1)).filter((i) => i >= 0)
+  const next = [...order]
+  ids.forEach((id, k) => {
+    if (slots[k] !== undefined) next[slots[k]] = id
+  })
+  const ranks = new Map(next.map((setId, rank) => [setId, rank]))
+  const now = new Date().toISOString()
+  write(
+    inOrder(
+      tracked.map((set) => {
+        const rank = ranks.get(set.id)
+        return rank === undefined || rank === set.rank ? set : { ...set, rank, updatedAt: now }
+      }),
+    ),
+  )
+}
+
 /** Gives the list back to the release dates. */
 export function clearOrder(): void {
   if (!isRanked(tracked)) return
