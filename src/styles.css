@@ -303,7 +303,7 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
 /* A set with nothing to unfold is a link straight into it. */
 a.progress-row { text-decoration: none; }
 .set-row.is-open .progress-row { background: #1b202a; }
-.progress-row-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.progress-row-name { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
 .row-caret {
   display: inline-block;
   flex: 0 0 auto;

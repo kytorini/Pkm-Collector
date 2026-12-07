@@ -665,8 +665,6 @@ interface BuiltInSet {
   year: number
   cards: ManualCard[]
   run: SetVariant
-  /** localStorage flag: offered on this device already. */
-  seededKey: string
   /** Whether an existing collection is one this set belongs in. */
   belongs: (sets: TrackedSet[]) => boolean
 }
@@ -691,13 +689,18 @@ function addBuiltIn(def: BuiltInSet): TrackedSet {
 
 function keepBuiltIn(def: BuiltInSet): void {
   const id = scopedId('en', def.sourceId)
-  try {
-    if (!localStorage.getItem(def.seededKey)) {
-      localStorage.setItem(def.seededKey, '1')
-      if (!removed[id] && !tracked.some((s) => s.id === id) && def.belongs(tracked)) addBuiltIn(def)
+  /*
+   * No "done once" flag: one set before the add could strand a device that
+   * failed midway, never to try again. Whether it is wanted is read afresh
+   * each load: not there, not removed by you (removal leaves a dated record,
+   * synced like the rest), and a collection it belongs in.
+   */
+  if (!removed[id] && !tracked.some((s) => s.id === id) && def.belongs(tracked)) {
+    try {
+      addBuiltIn(def)
+    } catch {
+      /* tried again next load */
     }
-  } catch {
-    /* no storage: nothing is added on its own */
   }
   const set = tracked.find((s) => s.id === id)
   if (!set) return
@@ -727,7 +730,6 @@ const FIRST_PARTNER: BuiltInSet = {
   year: 2026,
   cards: FIRST_PARTNER_CARDS,
   run: FIRST_PARTNER_RUN,
-  seededKey: 'pkm-collector:firstPartnerAdded',
   // Its promos carry the 30th anniversary logo: it goes beside the 30th sets.
   belongs: (sets) => sets.some((s) => /30th/i.test(s.name)),
 }
