@@ -1291,7 +1291,8 @@ a.result-set:hover { color: var(--text); }
 .modal-close:hover { color: var(--text); border-color: var(--gold-dim); }
 
 .modal-art { position: relative; }
-.modal-art img { width: 100%; border-radius: 12px; display: block; }
+/* Height from the picture's own shape: the width/height attributes only reserve space. */
+.modal-art img { width: 100%; height: auto; border-radius: 12px; display: block; }
 .modal-nav { display: flex; justify-content: space-between; margin-top: 12px; }
 .modal-nav button {
   width: 38px;
