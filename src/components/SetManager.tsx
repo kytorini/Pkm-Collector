@@ -5,7 +5,7 @@ import { describeVariants, detectVariants } from '../lib/detectVariants'
 import { blankChecklist, manualSetId, parseChecklist } from '../lib/manualSet'
 import { DEFAULT_REGION, getRegion, REGIONS, type RegionId } from '../lib/regions'
 import { scopedId } from '../lib/regions'
-import { addSet, addThirtiethPromos, addWotcPrerelease, thirtiethPromosId, wotcPrereleaseId, eraOf, isChasing, removeSet, setChasing, setDetectedVariants, setEra, setPreset, useTrackedSets, type Era } from '../lib/trackedSets'
+import { addSet, addFirstPartner, firstPartnerId, addThirtiethPromos, addWotcPrerelease, thirtiethPromosId, wotcPrereleaseId, eraOf, isChasing, removeSet, setChasing, setDetectedVariants, setEra, setPreset, useTrackedSets, type Era } from '../lib/trackedSets'
 import { useLibrary } from '../store/library'
 
 /**
@@ -297,6 +297,18 @@ export function SetManager({ onDone }: { onDone: () => void }) {
           <p className="muted small">
             The cards Wizards stamped “Prerelease” and the seven gold “W” stamp promos, Base Set to
             Gym Challenge, as a set of their own.
+          </p>
+        </div>
+      )}
+
+      {region === 'en' && !tracked.some((s) => s.id === firstPartnerId()) && (
+        <div className="hand-set">
+          <button className="btn small" onClick={() => addFirstPartner()}>
+            Add First Partner Collection
+          </button>
+          <p className="muted small">
+            The 2026 First Partner Illustration Collection promos, all three series (MEP 037–063), as a
+            set of their own.
           </p>
         </div>
       )}

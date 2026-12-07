@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { VINTAGE_SETS } from '../data/vintageSets'
 import { getPreset } from '../data/variantPresets'
+import { FIRST_PARTNER_CARDS, FIRST_PARTNER_NAME, FIRST_PARTNER_RUN, FIRST_PARTNER_SOURCE_ID } from '../data/firstPartner'
 import { THIRTIETH_CARDS, THIRTIETH_NAME, THIRTIETH_RUN, THIRTIETH_SOURCE_ID } from '../data/thirtiethPromos'
 import { PRERELEASE_RUN, WOTC_PRERELEASE_CARDS, WOTC_PRERELEASE_NAME, WOTC_PRERELEASE_OLD_NAME, WOTC_PRERELEASE_SOURCE_ID } from '../data/wotcPrerelease'
 import type { ManualCard } from './manualSet'
@@ -650,3 +651,88 @@ export function setManualArt(id: string, art: Record<string, { image: string; im
   const manualCards = set.manualCards.map((c) => (art[c.number] && !c.image ? { ...c, ...art[c.number] } : c))
   write(tracked.map((s) => (s.id === id ? { ...s, manualCards, updatedAt: new Date().toISOString() } : s)))
 }
+
+/**
+ * A built-in checklist set: added once to a collection it belongs in, offered
+ * in Manage sets otherwise, and kept up to date with its list — cards the
+ * list gains are appended and pictures it gains replace plain ones, without
+ * touching anything marked.
+ */
+interface BuiltInSet {
+  sourceId: string
+  name: string
+  series: string
+  year: number
+  cards: ManualCard[]
+  run: SetVariant
+  /** localStorage flag: offered on this device already. */
+  seededKey: string
+  /** Whether an existing collection is one this set belongs in. */
+  belongs: (sets: TrackedSet[]) => boolean
+}
+
+function addBuiltIn(def: BuiltInSet): TrackedSet {
+  const set = addSet(
+    {
+      sourceId: def.sourceId,
+      region: 'en',
+      name: def.name,
+      series: def.series,
+      year: def.year,
+      total: def.cards.length,
+      preset: 'promo',
+      manualCards: def.cards,
+    },
+    [def.run],
+  )
+  write(tracked.map((s) => (s.id === set.id ? { ...s, pinned: true } : s)))
+  return set
+}
+
+function keepBuiltIn(def: BuiltInSet): void {
+  const id = scopedId('en', def.sourceId)
+  try {
+    if (!localStorage.getItem(def.seededKey)) {
+      localStorage.setItem(def.seededKey, '1')
+      if (!removed[id] && !tracked.some((s) => s.id === id) && def.belongs(tracked)) addBuiltIn(def)
+    }
+  } catch {
+    /* no storage: nothing is added on its own */
+  }
+  const set = tracked.find((s) => s.id === id)
+  if (!set) return
+  const builtIn = new Map(def.cards.map((c) => [c.number, c]))
+  let changed = 0
+  const kept = (set.manualCards ?? []).map((c) => {
+    const known = builtIn.get(c.number)
+    if (!known?.image || c.image === known.image) return c
+    changed++
+    return { ...c, image: known.image, imageLarge: known.imageLarge ?? known.image }
+  })
+  const have = new Set(kept.map((c) => c.number))
+  const missing = def.cards.filter((c) => !have.has(c.number))
+  if (missing.length === 0 && changed === 0) return
+  const manualCards = [...kept, ...missing]
+  write(
+    tracked.map((s) =>
+      s.id === id ? { ...s, manualCards, total: manualCards.length, updatedAt: new Date().toISOString() } : s,
+    ),
+  )
+}
+
+const FIRST_PARTNER: BuiltInSet = {
+  sourceId: FIRST_PARTNER_SOURCE_ID,
+  name: FIRST_PARTNER_NAME,
+  series: '30th Celebration',
+  year: 2026,
+  cards: FIRST_PARTNER_CARDS,
+  run: FIRST_PARTNER_RUN,
+  seededKey: 'pkm-collector:firstPartnerAdded',
+  // Its promos carry the 30th anniversary logo: it goes beside the 30th sets.
+  belongs: (sets) => sets.some((s) => /30th/i.test(s.name)),
+}
+
+export const firstPartnerId = (): string => scopedId('en', FIRST_PARTNER_SOURCE_ID)
+export const addFirstPartner = (): TrackedSet => addBuiltIn(FIRST_PARTNER)
+
+keepBuiltIn(FIRST_PARTNER)
