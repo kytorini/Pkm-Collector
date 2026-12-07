@@ -626,7 +626,9 @@ export const thirtiethPromosId = (): string => scopedId('en', THIRTIETH_SOURCE_I
   let pictured = 0
   const kept = (set.manualCards ?? []).map((c) => {
     const known = builtIn.get(c.number)
-    if (c.image || !known?.image) return c
+    // The list's own picture wins: for a stamped card it shows the stamp,
+    // where the one found by searching was the parent card's plain scan.
+    if (!known?.image || c.image === known.image) return c
     pictured++
     return { ...c, image: known.image, imageLarge: known.imageLarge ?? known.image }
   })

@@ -14,13 +14,20 @@ import type { SetVariant } from '../types'
  * keep their set number ("063/128"), with the set named beside it.
  *
  * Gathered from collector checklists in December 2026; promo pictures from
- * PokéCottage's 30th anniversary card list, which also confirms Victini and
+ * PokéCottage's 30th anniversary card list, stamped pictures from TCGplayer's
+ * listings of each "What's Your Favorite Stamp" product, which also confirms Victini and
  * Zeraora (the Espeon ex and Umbreon ex decks) and lists the Pokémon Center
  * stamped Nidorina. More promos and stamps are still being released; adding
  * them here adds them to every copy of the set.
  */
 export const THIRTIETH_SOURCE_ID = 'thirtieth-promos'
 export const THIRTIETH_NAME = '30th Promos & Stamps'
+
+/** TCGplayer's photo of a stamped print: the stamp shows, unlike the parent card's scan. */
+const tcgplayer = (productId: number) => ({
+  image: `https://tcgplayer-cdn.tcgplayer.com/product/${productId}_400w.jpg`,
+  imageLarge: `https://tcgplayer-cdn.tcgplayer.com/product/${productId}_in_1000x1000.jpg`,
+})
 
 export const THIRTIETH_CARDS: ManualCard[] = [
   { number: '094', name: 'Alolan Exeggutor', rarity: 'Promo · Tech Sticker Collection', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/eb96106a-a939-464d-b283-36bf2f16a2b0/Pokemon+30th+Anniversary+Promos+Card+List1.webp?content-type=image%2Fwebp' },
@@ -41,13 +48,13 @@ export const THIRTIETH_CARDS: ManualCard[] = [
   { number: '108', name: 'Espeon ex', rarity: 'Promo · Ultra-Premium Collection (Day)', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/a22919b2-dfb4-4dad-a675-44e534960c30/Pokemon+30th+Anniversary+Card+List2.webp?content-type=image%2Fwebp' },
   { number: '109', name: 'Pikachu ex', rarity: 'Promo · Ultra-Premium Collection (Night)', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/82d82b71-fb94-49ff-90cf-9bf4539fc2c7/Pokemon+30th+Anniversary+Card+List3.webp?content-type=image%2Fwebp' },
   { number: '110', name: 'Umbreon ex', rarity: 'Promo · Ultra-Premium Collection (Night)', find: 'promo', image: 'https://images.squarespace-cdn.com/content/682a3307f6bd950e4b98cbb9/7e2063b1-4f04-4b74-8781-96e6035ea96c/Pokemon+30th+Anniversary+Card+List4.webp?content-type=image%2Fwebp' },
-  { number: '063/128', name: 'Mewtwo', rarity: '30th Celebration · What’s Your Favorite? stamp', find: '30th Celebration' },
-  { number: '012/084', name: 'Armarouge', rarity: 'Pitch Black · What’s Your Favorite? stamp', find: 'Pitch Black' },
-  { number: '020/084', name: 'Primarina', rarity: 'Pitch Black · What’s Your Favorite? stamp', find: 'Pitch Black' },
-  { number: '056/084', name: 'Zarude', rarity: 'Pitch Black · What’s Your Favorite? stamp', find: 'Pitch Black' },
-  { number: '026/103', name: 'Kyogre', rarity: 'Delta Reign · What’s Your Favorite? stamp', find: 'Delta Reign' },
-  { number: '045/103', name: 'Giratina', rarity: 'Delta Reign · What’s Your Favorite? stamp', find: 'Delta Reign' },
-  { number: '053/103', name: 'Groudon', rarity: 'Delta Reign · What’s Your Favorite? stamp', find: 'Delta Reign' },
+  { number: '063/128', name: 'Mewtwo', rarity: '30th Celebration · What’s Your Favorite? stamp', find: '30th Celebration', ...tcgplayer(717729) },
+  { number: '012/084', name: 'Armarouge', rarity: 'Pitch Black · What’s Your Favorite? stamp', find: 'Pitch Black', ...tcgplayer(705528) },
+  { number: '020/084', name: 'Primarina', rarity: 'Pitch Black · What’s Your Favorite? stamp', find: 'Pitch Black', ...tcgplayer(705526) },
+  { number: '056/084', name: 'Zarude', rarity: 'Pitch Black · What’s Your Favorite? stamp', find: 'Pitch Black', ...tcgplayer(705527) },
+  { number: '026/103', name: 'Kyogre', rarity: 'Delta Reign · What’s Your Favorite? stamp', find: 'Delta Reign', ...tcgplayer(728528) },
+  { number: '045/103', name: 'Giratina', rarity: 'Delta Reign · What’s Your Favorite? stamp', find: 'Delta Reign', ...tcgplayer(728590) },
+  { number: '053/103', name: 'Groudon', rarity: 'Delta Reign · What’s Your Favorite? stamp', find: 'Delta Reign', ...tcgplayer(728534) },
 ]
 
 /** One run: each card here exists in one form. */
