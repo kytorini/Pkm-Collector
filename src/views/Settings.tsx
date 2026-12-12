@@ -11,9 +11,11 @@ import { routeHref } from '../lib/router'
 import { resetPriceRules, setCollectionSource, usePriceRules } from '../lib/priceRules'
 import { PriceSourceSelect } from '../components/PriceSourceSelect'
 import { JustTcgPanel } from '../components/JustTcgPanel'
+import { loadTheme, saveTheme, type ThemeChoice } from '../lib/theme'
 import { CONDITIONS, type ConditionId } from '../types'
 
 export function Settings() {
+  const [theme, setTheme] = useState<ThemeChoice>(loadTheme)
   const { collection, replaceAll, resetQuantities, resetConditions, defaultCondition, setDefaultCondition, ownedCount } =
     useCollection()
   const { allCards, syncAll, progress } = useLibrary()
@@ -68,6 +70,28 @@ export function Settings() {
       <header className="view-head">
         <h1>Settings</h1>
       </header>
+
+      <section className="panel">
+        <h2>Appearance</h2>
+        <div className="segmented theme-picker" role="radiogroup" aria-label="Theme">
+          {(['light', 'dark', 'system'] as const).map((id) => (
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={theme === id}
+              className={theme === id ? 'is-active' : ''}
+              onClick={() => {
+                setTheme(id)
+                saveTheme(id)
+              }}
+            >
+              {id === 'light' ? 'Light' : id === 'dark' ? 'Dark' : 'System'}
+            </button>
+          ))}
+        </div>
+        <p className="muted small">System follows your phone's light or dark mode.</p>
+      </section>
 
       <section className="panel">
         <h2>Your collection</h2>

@@ -16,6 +16,15 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
 
+    <!-- Set the theme before the first paint, so a light page never flashes dark. -->
+    <script>
+      try {
+        var t = localStorage.getItem('pkm-collector:theme') || 'system'
+        if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+
     <title>Pkm Collector — Vintage Pokémon Binder</title>
   </head>
   <body>

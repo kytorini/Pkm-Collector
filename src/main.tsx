@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import App from './App'
 import { refreshFxRate } from './lib/fx'
 import { requestPersistentStorage } from './lib/storage'
+import { initTheme } from './lib/theme'
 import './styles.css'
 
 /*
@@ -21,6 +22,8 @@ document.addEventListener(
   },
   { passive: false },
 )
+
+initTheme()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
