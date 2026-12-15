@@ -709,9 +709,18 @@ a.progress-row { text-decoration: none; }
   overflow: hidden;
   line-height: 0;
 }
+/*
+ * Every tile is card-shaped (63 × 88 mm) whatever the image is. A short or
+ * half-loaded scan would otherwise make one tile shorter than its neighbours
+ * and knock its row's labels out of line; this crops it to the card instead.
+ */
 .tile-art img {
   width: 100%;
   height: auto;
+  aspect-ratio: 63 / 88;
+  object-fit: cover;
+  object-position: top;
+  background: var(--bg-sunken);
   display: block;
   border-radius: var(--radius-sm);
   transition: transform 0.18s;
@@ -945,7 +954,7 @@ a.result-set:hover { color: var(--text); }
   border: 1px solid var(--line-soft);
   border-radius: var(--radius);
 }
-.single-row .result-art img { width: 38px; height: 53px; }
+.single-row .result-art img { width: 38px; height: 53px; object-fit: cover; object-position: top; }
 .single-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .single-main > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .single-worth {
@@ -1158,7 +1167,7 @@ a.result-set:hover { color: var(--text); }
 .lot-total { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .lot-bar-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
 /* The lot's art is smaller than a search result's, so it keeps its own size. */
-.lot-row .result-art img { width: 44px; height: 62px; }
+.lot-row .result-art img { width: 44px; height: 62px; object-fit: cover; object-position: top; }
 .lot-total-value {
   font-size: 1.45rem;
   font-weight: 650;
