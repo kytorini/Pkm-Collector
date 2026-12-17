@@ -1,4 +1,5 @@
 import { CardArt } from './CardArt'
+import { artSource } from '../lib/editionArt'
 import { useEffect } from 'react'
 import { CONDITION_NOTE, adjustedValue, valueMultiplier } from '../lib/condition'
 import { externalLinks } from '../lib/externalLinks'
@@ -21,7 +22,7 @@ import { PriceInput } from './PriceInput'
 import { TagField } from './TagField'
 import { PriceSourceSelect } from './PriceSourceSelect'
 import { runsFor } from '../lib/printRuns'
-import { CONDITIONS, GRADERS, type ApiCard, type ConditionId, type Grader, type VintageSet } from '../types'
+import { CONDITIONS, GRADERS, type ApiCard, type ConditionId, type Grader, type SetVariant, type VintageSet } from '../types'
 
 interface Props {
   card: ApiCard
@@ -63,20 +64,20 @@ export function CardDetail({ card, set, activeVariantId, onClose, onStep }: Prop
         <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
 
         <div className="modal-art">
-          <CardArt card={card} large alt={card.name} width={360} height={502} />
+          <CardArt card={card} variant={viewing} large alt={card.name} width={360} height={502} />
           <div className="modal-nav">
             <button onClick={() => onStep(-1)} aria-label="Previous card">‹</button>
             <button onClick={() => onStep(1)} aria-label="Next card">›</button>
           </div>
           {/*
-            The card feed publishes one scan per card, not one per print run:
-            prices are keyed by printing, images are not. So this picture is
-            the same whichever run you are looking at, and saying so beats
-            letting it pass as a photo of a 1st Edition copy.
+            The card feed publishes one scan per card, not one per print run.
+            For vintage sets the app pictures each edition itself (see
+            lib/editionArt.ts); the note says which picture this is, so a
+            painted-out scan never passes as a photo of a real copy.
           */}
           <p className="art-note muted">
-            One scan per card is all the feed publishes, so this artwork stands in for every print run.
-            {viewing ? ` To spot a real ${viewing.label}: ${lowerFirst(viewing.note)}` : ''}
+            {artNote(card, viewing)}
+            {viewing?.note ? ` To spot a real ${viewing.label}: ${lowerFirst(viewing.note)}` : ''}
           </p>
         </div>
 
@@ -358,4 +359,18 @@ export function CardDetail({ card, set, activeVariantId, onClose, onStep }: Prop
       </div>
     </div>
   )
+}
+
+/** What the picture above is, for this run. */
+function artNote(card: ApiCard, viewing: SetVariant | undefined): string {
+  switch (artSource(card, viewing)) {
+    case 'photo':
+      return `A photo of an ${viewing?.label} copy.`
+    case 'painted':
+      return `The 1st Edition scan with its stamp painted out, to show the ${viewing?.label} card.`
+    default:
+      return viewing && viewing.id !== 'first-edition'
+        ? 'One scan per card is all the feed publishes, so this artwork stands in for every print run.'
+        : ''
+  }
 }

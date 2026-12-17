@@ -308,7 +308,7 @@ export function Lot() {
                   onClick={() => setOpenLine(id)}
                   aria-label={`Open ${card.name} ${variant.label}`}
                 >
-                  <CardArt card={card} width={44} height={62} />
+                  <CardArt card={card} variant={variant} width={44} height={62} />
                 </button>
                 <div className="lot-row-main">
                   <button type="button" className="result-open" onClick={() => setOpenLine(id)}>
@@ -430,7 +430,7 @@ function LotTile({
   return (
     <div className="tile lot-tile">
       <button className="tile-art" onClick={onOpen} aria-label={`Open ${card.name} ${variant.label}`}>
-        <CardArt card={card} alt={card.name} width={245} height={342} />
+        <CardArt card={card} variant={variant} alt={card.name} width={245} height={342} />
         {entry.quantity > 1 && <span className="lot-tile-qty">×{entry.quantity}</span>}
       </button>
       {badge && (

@@ -84,7 +84,7 @@ export function EnRouteList({ onOpen }: { onOpen: (cardId: string, walk: string[
                 onClick={() => onOpen(card.id, walk)}
                 aria-label={`Open ${card.name}`}
               >
-                <CardArt card={card} width={38} height={53} />
+                <CardArt card={card} variant={variant} width={38} height={53} />
               </button>
               <button type="button" className="result-open single-main" onClick={() => onOpen(card.id, walk)}>
                 <span className="result-title">

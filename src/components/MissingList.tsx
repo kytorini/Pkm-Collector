@@ -149,7 +149,7 @@ export function MissingList({
               onClick={() => onOpen(slot.card.id, walk)}
               aria-label={`Open ${slot.card.name}`}
             >
-              <CardArt card={slot.card} width={38} height={53} />
+              <CardArt card={slot.card} variant={slot.variant} width={38} height={53} />
             </button>
             <button type="button" className="result-open single-main" onClick={() => onOpen(slot.card.id, walk)}>
               <span className="result-title">

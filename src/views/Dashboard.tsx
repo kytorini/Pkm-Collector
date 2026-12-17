@@ -875,7 +875,7 @@ function SinglesList({
                     onClick={() => onOpen(single.card.id)}
                     aria-label={`Open ${single.card.name}`}
                   >
-                    <CardArt card={single.card} width={38} height={53} />
+                    <CardArt card={single.card} variant={single.variant} width={38} height={53} />
                   </button>
                   <button type="button" className="result-open single-main" onClick={() => onOpen(single.card.id)}>
                     <span className="result-title">
