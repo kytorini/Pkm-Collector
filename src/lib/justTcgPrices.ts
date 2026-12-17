@@ -292,6 +292,21 @@ function printingsFor(variant: SetVariant, prices: Record<string, number>): stri
   }
 }
 
+/**
+ * Whether a card is printed in foil. The rarity alone misses most of the
+ * dear ones: Neo Destiny's Shinings are "Rare Shining", Gold Stars and
+ * secret rares say nothing of foil either. Read as non-holo, a Shining
+ * Charizard was priced off a stray non-holo listing at a tenth of its worth.
+ * TCGplayer's own buckets settle it where the rarity doesn't: a card listed
+ * only in holofoil is a holo.
+ */
+export function isHoloCard(card: ApiCard): boolean {
+  if (/holo|shining|star|secret|crystal|gold|prism|rainbow|ultra|illustration|hyper|double|\bex\b|\bgx\b|vmax|vstar|\bv\b/i.test(card.rarity ?? '')) return true
+  const buckets = Object.keys(card.tcgplayer?.prices ?? {})
+  if (buckets.length === 0) return false
+  return buckets.every((b) => /holofoil/i.test(b) && !/reverse/i.test(b))
+}
+
 /** A card's near-mint price for one run, when JustTCG has one. */
 export function nearMintPrice(card: ApiCard, variant: SetVariant): { price: number; printing: string } | null {
   const held = store.get(card.set.id)
@@ -307,7 +322,7 @@ export function nearMintPrice(card: ApiCard, variant: SetVariant): { price: numb
   const keys = printingsFor(variant, entry.prices)
   if (keys.length === 0) return null
   // A holo card's own printing over a stray non-holo listing, and vice versa.
-  const holo = /holo/i.test(card.rarity ?? '')
+  const holo = isHoloCard(card)
   const key = keys.find((k) => /holo/i.test(k) === holo) ?? keys[0]
   return { price: entry.prices[key], printing: key.replace(/^SL:/, 'Shadowless set · ') }
 }

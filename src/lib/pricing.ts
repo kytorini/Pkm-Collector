@@ -160,6 +160,17 @@ export function priceFor(card: ApiCard, variant: SetVariant, options: PriceOptio
   return autoPrice(card, variant)
 }
 
+/** TCGplayer's market price for this run, from its own buckets only. */
+function tcgMarket(card: ApiCard, variant: SetVariant): number | null {
+  const buckets = card.tcgplayer?.prices ?? {}
+  for (const key of variant.priceKeys) {
+    const bucket = buckets[key]
+    const value = bucket ? pick(bucket) : null
+    if (value != null) return value
+  }
+  return null
+}
+
 /** JustTCG's near-mint figure, when it has one for this card and run. */
 function justTcgPrice(card: ApiCard, variant: SetVariant, sourceId: PriceSourceId): VariantPrice | null {
   const nm = nearMintPrice(card, variant)
@@ -180,7 +191,12 @@ function autoPrice(card: ApiCard, variant: SetVariant): VariantPrice {
   // Near mint by condition first: the figure a collection is valued at. The
   // TCGplayer market price below mixes every condition sold.
   const nm = justTcgPrice(card, variant, AUTO)
-  if (nm) return nm
+  // A near-mint copy doesn't sell for less than half what copies in every
+  // condition average. When JustTCG says it does, it has matched the wrong
+  // listing (a stray printing, a different card on the same number), so the
+  // market price stands instead.
+  const market = tcgMarket(card, variant)
+  if (nm && !(market != null && nm.market != null && nm.market < market * 0.5)) return nm
 
   const buckets = card.tcgplayer?.prices ?? {}
   for (const key of variant.priceKeys) {
