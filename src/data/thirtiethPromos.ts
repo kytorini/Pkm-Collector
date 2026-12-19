@@ -6,7 +6,8 @@ import type { SetVariant } from '../types'
  * The 30th anniversary's extras, as one set: the Mega Evolution Black Star
  * Promos that came with 30th Celebration products, and the cards reprinted
  * with the "What's Your Favorite?" 30th anniversary stamp as store purchase
- * bonuses through 2026.
+ * bonuses through 2026, and the two Pokémon Day 2026 stamps: Pikachu in
+ * the Pokémon Day 2026 Collection, Bulbasaur at store events.
  *
  * No feed lists either group as a set. The promos sit among a hundred other
  * MEP numbers, and the stamped cards share their numbers with their sets'
@@ -17,7 +18,8 @@ import type { SetVariant } from '../types'
  * PokéCottage's 30th anniversary card list, stamped pictures from TCGplayer's
  * listings of each "What's Your Favorite Stamp" product, which also confirms Victini and
  * Zeraora (the Espeon ex and Umbreon ex decks) and lists the Pokémon Center
- * stamped Nidorina. More promos and stamps are still being released; adding
+ * stamped Nidorina, and the two Pokémon Day 2026 cards (retailer listings
+ * for the Collection, and Notebookcheck on the Bulbasaur store promo). More promos and stamps are still being released; adding
  * them here adds them to every copy of the set.
  */
 export const THIRTIETH_SOURCE_ID = 'thirtieth-promos'
@@ -55,6 +57,8 @@ export const THIRTIETH_CARDS: ManualCard[] = [
   { number: '026/103', name: 'Kyogre', rarity: 'Delta Reign · What’s Your Favorite? stamp', find: 'Delta Reign', ...tcgplayer(728528) },
   { number: '045/103', name: 'Giratina', rarity: 'Delta Reign · What’s Your Favorite? stamp', find: 'Delta Reign', ...tcgplayer(728590) },
   { number: '053/103', name: 'Groudon', rarity: 'Delta Reign · What’s Your Favorite? stamp', find: 'Delta Reign', ...tcgplayer(728534) },
+  { number: '051/162', name: 'Pikachu', rarity: 'Temporal Forces · Pokémon Day 2026 stamp · Pokémon Day 2026 Collection', find: 'Temporal Forces', ...tcgplayer(673358) },
+  { number: '001/132', name: 'Bulbasaur', rarity: 'Mega Evolution · Pokémon Day 2026 stamp · store event promo', find: 'Mega Evolution', ...tcgplayer(678169) },
 ]
 
 /** One run: each card here exists in one form. */
